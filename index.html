@@ -32,7 +32,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1rem 3rem;display:fl
 .nav-links a:hover::after{width:100%}
 
 /* HERO */
-.hero{min-height:100vh;display:flex;align-items:center;padding:6rem 3rem 4rem;position:relative;overflow:hidden}
+.hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:6rem 3rem 4rem;position:relative;overflow:hidden}
 .hero-bg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .hero-orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:0.12}
 .orb1{width:600px;height:600px;background:#3B82F6;top:-150px;right:-100px;animation:float1 8s ease-in-out infinite}
@@ -135,26 +135,65 @@ section{padding:7rem 3rem}
 
 /* PROJECTS */
 .projects-section{background:linear-gradient(180deg,var(--night),#07090F)}
-.projects-header{text-align:center;margin-bottom:3.5rem}
+.projects-header{text-align:center;margin-bottom:2.5rem}
 .projects-header .divider{margin-left:auto;margin-right:auto}
 .projects-header .section-label{justify-content:center}
-.projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
-.project-card{background:rgba(17,24,39,0.9);border:1px solid var(--border);border-radius:18px;overflow:hidden;transition:all 0.3s;text-decoration:none;display:block}
+.project-filters{display:flex;flex-wrap:wrap;justify-content:center;gap:0.6rem;margin-bottom:2.5rem}
+.filter-btn{font-family:inherit;font-size:0.8rem;font-weight:500;padding:0.55rem 1.1rem;border-radius:50px;border:1px solid var(--border);background:rgba(17,24,39,0.7);color:var(--muted);cursor:pointer;transition:all 0.2s}
+.filter-btn:hover{color:var(--text);border-color:rgba(59,130,246,0.5)}
+.filter-btn.active{background:var(--grad);color:#fff;border-color:transparent}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:1.5rem}
+.project-card{background:rgba(17,24,39,0.9);border:1px solid var(--border);border-radius:18px;overflow:hidden;transition:transform 0.3s,border-color 0.3s,box-shadow 0.3s;display:flex;flex-direction:column}
+.project-card[hidden]{display:none}
 .project-card:hover{transform:translateY(-8px);border-color:rgba(59,130,246,0.5);box-shadow:0 25px 70px rgba(59,130,246,0.15)}
-.project-header-img{height:150px;display:flex;align-items:center;justify-content:center;font-size:3.5rem;position:relative}
+.project-header-img{height:140px;display:flex;align-items:center;justify-content:center;position:relative}
+.ph-emoji{font-size:3.2rem;line-height:1}
 .ph1{background:linear-gradient(135deg,#0f2a4a,#0a1a30)}
 .ph2{background:linear-gradient(135deg,#122a1a,#091508)}
 .ph3{background:linear-gradient(135deg,#2a1030,#150818)}
 .ph4{background:linear-gradient(135deg,#2a1f08,#160f00)}
 .ph5{background:linear-gradient(135deg,#0f1e30,#070d18)}
 .ph6{background:linear-gradient(135deg,#2a0f0f,#160505)}
+.ph7{background:linear-gradient(135deg,#0a2a2e,#04161a)}
+.ph8{background:linear-gradient(135deg,#1f1838,#0e0a1e)}
+.ph9{background:linear-gradient(135deg,#2e1a0c,#170c04)}
+.project-kind{position:absolute;top:12px;left:12px;background:rgba(8,12,20,0.6);border:1px solid rgba(255,255,255,0.1);color:var(--muted);font-size:0.65rem;font-weight:600;letter-spacing:0.06em;padding:0.25rem 0.6rem;border-radius:4px;text-transform:uppercase;max-width:calc(100% - 110px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .project-coming{position:absolute;top:12px;right:12px;background:rgba(245,158,11,0.15);border:1px solid rgba(245,158,11,0.3);color:#FCD34D;font-size:0.65rem;font-weight:600;letter-spacing:0.08em;padding:0.25rem 0.6rem;border-radius:4px;text-transform:uppercase}
 .project-done{position:absolute;top:12px;right:12px;background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.3);color:#6EE7B7;font-size:0.65rem;font-weight:600;letter-spacing:0.08em;padding:0.25rem 0.6rem;border-radius:4px;text-transform:uppercase}
-.project-body{padding:1.6rem}
-.project-name{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;color:var(--text);margin-bottom:0.5rem}
-.project-desc{font-size:0.82rem;color:var(--muted);line-height:1.65;margin-bottom:1.1rem}
+.project-body{padding:1.5rem;display:flex;flex-direction:column;flex:1}
+.project-name{font-family:'Syne',sans-serif;font-weight:700;font-size:1.05rem;color:var(--text);margin-bottom:0.5rem}
+.project-alias{font-weight:500;font-size:0.8rem;color:var(--soft)}
+.project-desc{font-size:0.83rem;color:var(--muted);line-height:1.65;margin-bottom:1rem}
+.project-kpis{list-style:none;display:flex;flex-wrap:wrap;gap:0.4rem 1rem;margin-bottom:1rem;font-size:0.75rem;color:var(--soft)}
+.project-kpis strong{color:var(--accent2);font-weight:600}
 .project-techs{display:flex;flex-wrap:wrap;gap:0.4rem}
 .pt{padding:0.22rem 0.6rem;background:rgba(30,41,59,0.9);border:1px solid rgba(255,255,255,0.06);border-radius:4px;font-size:0.7rem;color:var(--soft);font-weight:500}
+.project-actions{display:flex;gap:0.6rem;margin-top:auto;padding-top:1.25rem}
+.btn-details,.btn-repo{flex:1;display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0.55rem 0.9rem;border-radius:9px;font-family:inherit;font-size:0.8rem;font-weight:500;text-decoration:none;cursor:pointer;transition:all 0.2s}
+.btn-details{background:rgba(59,130,246,0.12);border:1px solid rgba(59,130,246,0.35);color:#93C5FD}
+.btn-details:hover{background:rgba(59,130,246,0.22);color:#fff}
+.btn-repo{background:transparent;border:1px solid rgba(255,255,255,0.12);color:var(--muted)}
+.btn-repo:hover{border-color:var(--accent);color:var(--text)}
+
+/* MODALE PROJET */
+.project-modal{width:min(760px,calc(100% - 2rem));max-height:min(88vh,900px);margin:auto;padding:0;border:1px solid var(--border);border-radius:18px;background:#0D1525;color:var(--text);overflow:hidden;flex-direction:column}
+.project-modal[open]{display:flex}
+.project-modal::backdrop{background:rgba(3,6,12,0.75);backdrop-filter:blur(4px)}
+.modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;padding:1.5rem 1.75rem 1rem;border-bottom:1px solid var(--border)}
+.modal-kind{font-size:0.68rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin-bottom:0.35rem}
+.modal-title{font-family:'Syne',sans-serif;font-weight:800;font-size:1.5rem;line-height:1.15}
+.modal-close{flex-shrink:0;width:40px;height:40px;border-radius:10px;border:1px solid var(--border);background:transparent;color:var(--muted);font-size:1rem;cursor:pointer;transition:all 0.2s}
+.modal-close:hover{border-color:var(--accent);color:var(--text)}
+.modal-body{padding:1.25rem 1.75rem;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.modal-body h4{font-family:'Syne',sans-serif;font-size:0.9rem;font-weight:700;color:var(--text);margin:1.25rem 0 0.5rem}
+.modal-body h4:first-child{margin-top:0}
+.modal-body p,.modal-body li{font-size:0.88rem;line-height:1.7;color:var(--muted)}
+.modal-body ul{padding-left:1.15rem;display:flex;flex-direction:column;gap:0.3rem}
+.modal-body strong{color:var(--text);font-weight:500}
+.modal-body code{font-size:0.8rem;background:rgba(30,41,59,0.9);padding:0.1rem 0.35rem;border-radius:4px;color:#93C5FD;word-break:break-word}
+.modal-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.75rem 1.5rem;border-top:1px solid var(--border)}
+.modal-techs{flex:1;min-width:200px}
+body.modal-open{overflow:hidden}
 
 /* CONTACT */
 .contact-section{background:linear-gradient(160deg,#060A12,#080C14)}
@@ -186,10 +225,25 @@ footer{background:#050810;border-top:1px solid rgba(255,255,255,0.05);padding:2.
 .fade-in-delay2{transition-delay:0.2s}
 .fade-in-delay3{transition-delay:0.3s}
 
+/* NAV MOBILE */
+.nav-toggle{display:none;width:44px;height:44px;border-radius:10px;border:1px solid var(--border);background:rgba(17,24,39,0.7);cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:5px;padding:0}
+.nav-toggle span{display:block;width:20px;height:2px;background:var(--text);border-radius:2px;transition:transform 0.25s,opacity 0.25s}
+nav.open .nav-toggle span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+nav.open .nav-toggle span:nth-child(2){opacity:0}
+nav.open .nav-toggle span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
 /* RESPONSIVE */
+@media(max-width:1100px){
+  nav{padding:1rem 2rem}
+  .hero{padding:6rem 2rem 4rem}
+  section{padding:6rem 2rem}
+  .hero-content{gap:3rem}
+  .about-grid{gap:3rem}
+  .skills-grid{grid-template-columns:repeat(2,1fr)}
+}
 @media(max-width:900px){
-  nav{padding:1rem 1.5rem}
-  .hero{padding:5rem 1.5rem 3rem}
+  nav{padding:0.85rem 1.5rem}
+  .hero{padding:6rem 1.5rem 3rem;min-height:auto}
   .hero-content{grid-template-columns:1fr;text-align:center;gap:3rem}
   .hero-avatar-wrap{order:-1;align-items:center}
   .hero-btns{justify-content:center}
@@ -197,17 +251,72 @@ footer{background:#050810;border-top:1px solid rgba(255,255,255,0.05);padding:2.
   .hero-desc{margin-left:auto;margin-right:auto}
   section{padding:5rem 1.5rem}
   .about-grid,.contact-grid{grid-template-columns:1fr;gap:3rem}
-  .about-info{grid-template-columns:1fr}
-  .skills-header{grid-template-columns:1fr}
-  .skills-grid{grid-template-columns:1fr 1fr}
-  .projects-grid{grid-template-columns:1fr 1fr}
-  footer{flex-direction:column;text-align:center}
-  .avatar-orbit{width:240px;height:240px}
-  .avatar-photo{width:240px;height:240px}
+  .skills-header{grid-template-columns:1fr;gap:1.5rem}
+  footer{flex-direction:column;text-align:center;padding:2rem 1.5rem}
+  .avatar-orbit,.avatar-photo{width:240px;height:240px}
+  .badge-sonatel{right:-20px}
+  .badge-ucad{left:-15px}
+  .orb1{width:400px;height:400px}
+  .orb2{width:300px;height:300px}
+  .orb3{width:180px;height:180px}
+}
+@media(max-width:720px){
+  .nav-toggle{display:flex}
+  .nav-links{position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:rgba(8,12,20,0.97);border-bottom:1px solid var(--border);padding:0.5rem 1.5rem 1rem;max-height:0;overflow:hidden;opacity:0;visibility:hidden;transition:max-height 0.3s ease,opacity 0.2s,visibility 0.3s}
+  nav.open .nav-links{max-height:320px;opacity:1;visibility:visible}
+  .nav-links a{display:block;padding:0.9rem 0;font-size:1rem;border-bottom:1px solid rgba(255,255,255,0.05)}
+  .nav-links a:last-child{border-bottom:none}
+  .nav-links a::after{display:none}
+  .skills-grid{grid-template-columns:1fr}
 }
 @media(max-width:600px){
-  .nav-links{display:none}
-  .skills-grid,.projects-grid{grid-template-columns:1fr}
+  nav{padding:0.75rem 1.1rem}
+  .nav-logo{font-size:1.15rem}
+  .hero{padding:5.5rem 1.1rem 3rem}
+  section{padding:4rem 1.1rem}
+  .hero-tag{font-size:0.68rem;padding:0.4rem 0.9rem;margin-bottom:1.25rem}
+  .hero-role{font-size:1rem}
+  .hero-desc{font-size:0.95rem;margin-bottom:2rem}
+  .hero-btns{flex-direction:column;align-items:stretch;margin-bottom:2.25rem}
+  .hero-btns a{justify-content:center}
+  .hero-stats{gap:1.25rem;flex-wrap:wrap}
+  .stat{text-align:center}
+  .avatar-orbit,.avatar-photo{width:200px;height:200px}
+  .float-badge{font-size:0.68rem;padding:0.4rem 0.7rem}
+  .badge-sonatel{top:0;right:-10px}
+  .badge-ucad{bottom:-12px;left:-5px}
+  .divider{margin:1.25rem 0 2.25rem}
+  .about-info{grid-template-columns:1fr}
+  .info-val,.ci-val{overflow-wrap:anywhere}
+  .school-card{padding:1.1rem;gap:0.9rem}
+  .school-card:hover,.contact-item:hover{transform:none}
+  .skill-cat{padding:1.4rem}
+  .project-header-img{height:120px}
+  .project-body{padding:1.25rem}
+  .contact-item{padding:1rem 1.1rem;gap:0.9rem}
+  .ci-icon{width:40px;height:40px;font-size:1.1rem}
+  .contact-cta{padding:2.25rem 1.4rem}
+  .cta-title{font-size:1.3rem}
+  .contact-cta .btn-primary{width:100%;justify-content:center}
+  .project-modal{width:100%;max-width:100%;max-height:92vh;margin:auto 0 0;border-radius:18px 18px 0 0}
+  .modal-head{padding:1.25rem 1.1rem 0.9rem}
+  .modal-title{font-size:1.25rem}
+  .modal-body{padding:1rem 1.1rem}
+  .modal-foot{padding:0.9rem 1.1rem 1.25rem}
+  .modal-foot .btn-primary{width:100%;justify-content:center}
+}
+@media(max-width:380px){
+  h1.hero-name{font-size:2.6rem}
+  .avatar-orbit,.avatar-photo{width:170px;height:170px}
+  .project-actions{flex-direction:column}
+}
+@media(hover:none){
+  .project-card:hover,.skill-cat:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .fade-in{opacity:1;transform:none}
 }
 </style>
 </head>
@@ -215,7 +324,10 @@ footer{background:#050810;border-top:1px solid rgba(255,255,255,0.05);padding:2.
 
 <nav>
   <div class="nav-logo">Seydina Wade</div>
-  <div class="nav-links">
+  <button type="button" class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-links">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nav-links" id="nav-links">
     <a href="#about">À propos</a>
     <a href="#skills">Compétences</a>
     <a href="#projects">Projets</a>
@@ -254,8 +366,8 @@ footer{background:#050810;border-top:1px solid rgba(255,255,255,0.05);padding:2.
         </div>
         <div class="stat-divider"></div>
         <div class="stat">
-          <div class="stat-num">6+</div>
-          <div class="stat-label">Technologies</div>
+          <div class="stat-num">9</div>
+          <div class="stat-label">Projets terminés</div>
         </div>
         <div class="stat-divider"></div>
         <div class="stat">
@@ -417,80 +529,394 @@ footer{background:#050810;border-top:1px solid rgba(255,255,255,0.05);padding:2.
       <p class="section-label">Projets</p>
       <h2 class="section-title">Ce que je construis</h2>
       <div class="divider"></div>
-      <p class="section-sub" style="margin:0 auto;text-align:center">Projets en cours de développement au fil de ma formation. Je les mettrai à jour au fur et à mesure de ma progression.</p>
+      <p class="section-sub" style="margin:0 auto;text-align:center">Projets terminés pendant ma formation DEV DATA (Sonatel Academy · Orange Digital Center) et en dehors : data engineering, machine learning et applications full-stack. Clique sur « Détails » pour la fiche complète.</p>
     </div>
+
+    <div class="project-filters" role="group" aria-label="Filtrer les projets">
+      <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">Tous</button>
+      <button type="button" class="filter-btn" data-filter="data" aria-pressed="false">Data Engineering</button>
+      <button type="button" class="filter-btn" data-filter="ml" aria-pressed="false">Machine Learning</button>
+      <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">Full-stack &amp; Web</button>
+    </div>
+
     <div class="projects-grid">
-      <a class="project-card" href="https://github.com/rassoul01-byte/projet-final-integrateur" target="_blank">
-  <div class="project-header-img ph1">
-    🎓
-  </div>
-  <div class="project-body">
-    <div class="project-name">Gestion Étudiants</div>
-    <div class="project-desc">Application web full stack de gestion de 118 étudiants — API REST, dashboard statistique interactif, pagination et archivage.</div>
-    <div class="project-techs"><span class="pt">FastAPI</span><span class="pt">PostgreSQL</span><span class="pt">JavaScript</span><span class="pt">Chart.js</span><span class="pt">Linux</span></div>
-  </div>
-</a>
-      <a class="project-card" href="https://github.com/rassoul01-byte/projet-final-integrateur" target="_blank">
-        <div class="project-header-img ph2">
-          🌐
+
+      <!-- DiabCare 221 -->
+      <article class="project-card fade-in" data-cat="web ml">
+        <div class="project-header-img ph7">
+          <span class="ph-emoji" aria-hidden="true">🩺</span>
+          <span class="project-kind">Full-stack · Santé</span>
           <span class="project-done">Terminé</span>
         </div>
         <div class="project-body">
-          <div class="project-name">Application Web</div>
-          <div class="project-desc">Application full stack avec framework web, intégration API REST et gestion de base de données.</div>
-          <div class="project-techs"><span class="pt">Framework Web</span><span class="pt">API</span><span class="pt">SQL</span></div>
+          <h3 class="project-name">DiabCare 221</h3>
+          <p class="project-desc">Plateforme web et mobile (PWA) de suivi des patients diabétiques au Sénégal : mesures, traitements, alertes, rendez-vous et IA explicable, utilisable hors-ligne et par SMS.</p>
+          <ul class="project-kpis">
+            <li><strong>95</strong> tests backend</li>
+            <li><strong>4</strong> rôles</li>
+            <li><strong>PWA</strong> hors-ligne</li>
+          </ul>
+          <div class="project-techs"><span class="pt">Next.js 15</span><span class="pt">React 19</span><span class="pt">FastAPI</span><span class="pt">PostgreSQL 16</span><span class="pt">Tailwind</span><span class="pt">Docker</span></div>
+          <div class="project-actions">
+            <button type="button" class="btn-details">Détails</button>
+            <a class="btn-repo" href="https://github.com/rassoul01-byte/diabcare-221" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
         </div>
-      </a>
-      <a class="project-card" href="https://github.com/rassoul01-byte" target="_blank">
-        <div class="project-header-img ph3">
-          🗃️
-          <span class="project-coming">Bientôt</span>
+        <template class="project-more">
+          <h4>Objectif</h4>
+          <p>Aider patients et soignants à suivre le diabète au quotidien : glycémie, tension, poids, HbA1c, insuline, alimentation et activité, avec des alertes automatiques et un dossier partagé sous consentement.</p>
+          <h4>Fonctionnalités</h4>
+          <ul>
+            <li>Dossier patient : profil, synthèse, chronologie, export PDF et CSV.</li>
+            <li>Traitements et prescriptions, réservés aux prescripteurs validés.</li>
+            <li>Moteur d'alertes, centre de notifications, rappels et escalade planifiés.</li>
+            <li>Rendez-vous, espace soignant, invitation et consentement par portée.</li>
+            <li>Saisie par SMS (ex. « GLY 1,05 JEUN ») et mode hors-ligne (service worker + IndexedDB).</li>
+            <li>Administration : supervision, validation des comptes pro, règles d'alerte, journal d'audit exportable.</li>
+            <li>IA explicable : régression logistique avec contribution exacte de chaque variable.</li>
+          </ul>
+          <h4>Architecture</h4>
+          <p>Frontend Next.js 15 / React 19 / Tailwind / Recharts → API REST FastAPI (<code>/api/v1</code>, OpenAPI) en SQLAlchemy Core avec requêtes paramétrées → PostgreSQL 16 avec triggers métier, vues et audit immuable. Tâches planifiées avec APScheduler. Docker Compose et CI GitHub Actions.</p>
+          <h4>Sécurité</h4>
+          <ul>
+            <li>Argon2id, double authentification des administrateurs, verrouillage après 5 échecs.</li>
+            <li>Jeton d'accès en mémoire, refresh token rotatif en cookie httpOnly.</li>
+            <li>Contrôle d'accès à trois niveaux (rôle, suivi actif, consentement) ; journal d'audit en ajout seul.</li>
+          </ul>
+          <h4>Limites</h4>
+          <p>Outil d'aide au suivi, il ne remplace pas une consultation. Passerelles SMS et e-mail réelles à brancher ; le modèle IA est entraîné sur des données synthétiques et doit être validé cliniquement.</p>
+        </template>
+      </article>
+
+      <!-- Bank Risk ML -->
+      <article class="project-card fade-in fade-in-delay1" data-cat="ml">
+        <div class="project-header-img ph1">
+          <span class="ph-emoji" aria-hidden="true">🏦</span>
+          <span class="project-kind">Machine Learning</span>
+          <span class="project-done">Terminé</span>
         </div>
         <div class="project-body">
-          <div class="project-name">Système de Gestion</div>
-          <div class="project-desc">Outil de gestion de projets et de tâches avec base de données relationnelle.</div>
-          <div class="project-techs"><span class="pt">HTML</span><span class="pt">CSS</span><span class="pt">JS</span><span class="pt">SQL</span></div>
+          <h3 class="project-name">Gestion des risques bancaires</h3>
+          <p class="project-desc">Projet fil rouge du Module 3 : scoring de crédit, détection de fraude, prévision de pertes et segmentation client, chacun dans son pipeline, avec un démonstrateur Streamlit.</p>
+          <ul class="project-kpis">
+            <li><strong>4</strong> modèles</li>
+            <li><strong>5</strong> datasets</li>
+            <li><strong>129</strong> tests</li>
+          </ul>
+          <div class="project-techs"><span class="pt">scikit-learn</span><span class="pt">XGBoost</span><span class="pt">LightGBM</span><span class="pt">SHAP</span><span class="pt">Streamlit</span><span class="pt">pytest</span></div>
+          <div class="project-actions">
+            <button type="button" class="btn-details">Détails</button>
+            <a class="btn-repo" href="https://github.com/rassoul01-byte/bank-risk-ml-platform" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
         </div>
-      </a>
-      <a class="project-card" href="https://github.com/rassoul01-byte" target="_blank">
+        <template class="project-more">
+          <h4>Les quatre modules</h4>
+          <ul>
+            <li><strong>Scoring de crédit</strong> : probabilité de défaut (Home Credit, UCI Credit Card), classification.</li>
+            <li><strong>Détection de fraude</strong> : Credit Card Fraud, classification et détection d'anomalies.</li>
+            <li><strong>Prévision financière</strong> : capital non remboursé sur les prêts Lending Club, régression.</li>
+            <li><strong>Segmentation client</strong> : profils similaires (Bank Marketing), clustering.</li>
+          </ul>
+          <h4>Méthode anti-fuite</h4>
+          <ul>
+            <li>Tout le prétraitement dans des Pipelines, réappris à chaque pli de validation croisée.</li>
+            <li>SMOTE et sous-échantillonnage uniquement sur l'entraînement (vérifié par des tests).</li>
+            <li>Seuil de décision choisi selon le coût des erreurs (FN/FP) sur des prédictions out-of-fold, jamais sur le test.</li>
+            <li>Découpage temporel et liste de variables interdites pour Lending Club.</li>
+          </ul>
+          <h4>Explicabilité et équité</h4>
+          <p>Explications SHAP, optimisation des hyperparamètres, audit de biais par genre et tranche d'âge (parité démographique, égalité des chances). Rapport final généré automatiquement depuis les métriques.</p>
+          <h4>État</h4>
+          <p>Code des 10 jours écrit et testé (129 tests) sur des données synthétiques qui reproduisent les schémas des 5 datasets. Prototype pédagogique, pas destiné à de vraies décisions bancaires.</p>
+        </template>
+      </article>
+
+      <!-- KerData -->
+      <article class="project-card fade-in fade-in-delay2" data-cat="ml data">
         <div class="project-header-img ph4">
-          🧮
-          <span class="project-coming">Bientôt</span>
-        </div>
-        <div class="project-body">
-          <div class="project-name">Modélisation Maths</div>
-          <div class="project-desc">Visualisation de modèles mathématiques et physiques appliqués à des problèmes réels.</div>
-          <div class="project-techs"><span class="pt">JavaScript</span><span class="pt">Mathématiques</span></div>
-        </div>
-      </a>
-      <a class="project-card" href="https://github.com/rassoul01-byte/Yakaarou_Diaykaat_BI" target="_blank" rel="noopener noreferrer">
-        <div class="project-header-img ph2">
-          🔄
+          <span class="ph-emoji" aria-hidden="true">🏘️</span>
+          <span class="project-kind">Data · ML</span>
           <span class="project-done">Terminé</span>
         </div>
         <div class="project-body">
-          <div class="project-name">DataFlow360</div>
-          <div class="project-desc">Plateforme de données e-commerce en équipe : acquisition et contrôle qualité, entrepôt en étoile, orchestration quotidienne avec Airflow et base FAQ vectorisée.</div>
-          <div class="project-techs"><span class="pt">Python</span><span class="pt">Docker</span><span class="pt">PostgreSQL</span><span class="pt">MongoDB</span><span class="pt">Elasticsearch</span><span class="pt">Kafka</span><span class="pt">Airflow</span><span class="pt">FastAPI</span><span class="pt">React</span><span class="pt">TypeScript</span><span class="pt">pandas</span><span class="pt">scikit-learn</span><span class="pt">Power BI</span><span class="pt">GitHub Actions</span></div>
+          <h3 class="project-name">KerData</h3>
+          <p class="project-desc">Module 2 : pipeline reproductible qui transforme 5 sources immobilières hétérogènes du Sénégal en un jeu propre, puis en pipeline scikit-learn sérialisé qui prédit le prix de vente, sans fuite de données.</p>
+          <ul class="project-kpis">
+            <li><strong>2 872</strong> lignes propres</li>
+            <li>R² <strong>0,731</strong></li>
+            <li><strong>157</strong> tests</li>
+          </ul>
+          <div class="project-techs"><span class="pt">Python</span><span class="pt">pandas</span><span class="pt">scikit-learn</span><span class="pt">joblib</span><span class="pt">Seaborn</span><span class="pt">Jupyter</span></div>
+          <div class="project-actions">
+            <button type="button" class="btn-details">Détails</button>
+            <a class="btn-repo" href="https://github.com/rassoul01-byte/kerdata" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
         </div>
-      </a>
-      <a class="project-card" href="https://github.com/rassoul01-byte" target="_blank">
-        <div class="project-header-img ph6">
-          🔬
-          <span class="project-coming">Bientôt</span>
+        <template class="project-more">
+          <h4>Sources</h4>
+          <p>Excel, CSV « ; » aux accents cassés, CSV « , », JSON imbriqué et CSV sans en-tête, conservés intacts et contrôlés par empreinte SHA-256.</p>
+          <h4>Résultats</h4>
+          <ul>
+            <li>3 184 lignes lues → 2 872 propres, 111 avertissements, 201 en quarantaine.</li>
+            <li>Cible log(prix) : asymétrie ramenée de 1,86 à −0,22 ; la catégorie explique 74 % de la variance.</li>
+            <li>Jeu de test scellé, évalué une seule fois : R² log 0,731 contre 0,713 pour la médiane par catégorie.</li>
+          </ul>
+          <h4>Les 9 compétences dans le code</h4>
+          <p>Lecture et concaténation, typage et statistiques, analyse exploratoire, nettoyage, visualisations, encodage et normalisation, feature engineering, split train/validation/test, audit anti-fuite, pipeline final sérialisé (<code>pipeline_preparation.joblib</code>).</p>
+          <h4>Points forts</h4>
+          <p>Chaque décision est justifiée par un chiffre dans un registre ; <code>run_pipeline.py</code> est rejouable sans modifier aucun fichier suivi ; un notebook rejoue tout de bout en bout.</p>
+          <h4>Limites</h4>
+          <p>Données synthétiques, historique limité à 2018-2020 ; la surface n'apporte presque rien à l'intérieur d'une catégorie.</p>
+        </template>
+      </article>
+
+      <!-- ImmoAnalyse -->
+      <article class="project-card fade-in" data-cat="data">
+        <div class="project-header-img ph5">
+          <span class="ph-emoji" aria-hidden="true">🔎</span>
+          <span class="project-kind">Qualité des données</span>
+          <span class="project-done">Terminé</span>
         </div>
         <div class="project-body">
-          <div class="project-name">Projet Data Science</div>
-          <div class="project-desc">Application des techniques de data science sur des datasets réels issus de la formation.</div>
-          <div class="project-techs"><span class="pt">Data Science</span><span class="pt">SQL</span><span class="pt">Viz</span></div>
+          <h3 class="project-name">ImmoAnalyse</h3>
+          <p class="project-desc">Module 1 : pipeline Python qui transforme des données immobilières dégradées (5 sources, 3 formats) en données contrôlées, documentées et exploitables, avec des indicateurs de qualité chiffrés.</p>
+          <ul class="project-kpis">
+            <li><strong>81,31 %</strong> conformes</li>
+            <li><strong>1 208</strong> corrections tracées</li>
+            <li><strong>186</strong> en quarantaine</li>
+          </ul>
+          <div class="project-techs"><span class="pt">Python</span><span class="pt">pandas</span><span class="pt">openpyxl</span><span class="pt">JSON</span><span class="pt">pytest</span><span class="pt">Jupyter</span></div>
+          <div class="project-actions">
+            <button type="button" class="btn-details">Détails</button>
+            <a class="btn-repo" href="https://github.com/rassoul01-byte/immo-analyse" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
         </div>
-      </a>
+        <template class="project-more">
+          <h4>Résultats (3 184 enregistrements reçus)</h4>
+          <ul>
+            <li>2 589 entièrement conformes, 394 conservés avec avertissement.</li>
+            <li>186 mis en quarantaine avec leur motif, 15 doublons exacts écartés.</li>
+            <li>1 208 enregistrements corrigés : prix en millions, séparateurs de milliers, dates JJ/MM/AAAA, casse des catégories…</li>
+          </ul>
+          <h4>Constat clé</h4>
+          <p>Séparer ventes et locations change tout : la médiane lue naïvement (59,6 M FCFA) sous-estime d'environ 20 % la médiane réelle des ventes (75,0 M FCFA).</p>
+          <h4>Conception</h4>
+          <ul>
+            <li>Règles métier, seuils et synonymes dans un fichier de configuration (<code>config/regles.json</code>).</li>
+            <li>Moteur de validation orienté objet, détection des doublons, export CSV et JSON.</li>
+            <li>Pipeline idempotent ; les données brutes ne sont jamais modifiées (vérifié par empreintes dans les tests).</li>
+            <li>Registre des décisions, schéma commun et inventaire des anomalies documentés.</li>
+          </ul>
+          <h4>Limites</h4>
+          <p>Données synthétiques ; les prix sont des prix demandés, pas des prix de transaction.</p>
+        </template>
+      </article>
+
+      <!-- SenMarket -->
+      <article class="project-card fade-in fade-in-delay1" data-cat="data">
+        <div class="project-header-img ph8">
+          <span class="ph-emoji" aria-hidden="true">🛒</span>
+          <span class="project-kind">Data Engineering</span>
+          <span class="project-done">Terminé</span>
+        </div>
+        <div class="project-body">
+          <h3 class="project-name">SenMarket</h3>
+          <p class="project-desc">Module 0 : marketplace sénégalaise fictive. Génération d'un jeu volontairement sale, nettoyage sans perte silencieuse, analyse, graphiques et tests, le tout en une seule commande.</p>
+          <ul class="project-kpis">
+            <li><strong>8</strong> tables</li>
+            <li><strong>8</strong> défauts injectables</li>
+            <li><strong>5</strong> graphiques</li>
+          </ul>
+          <div class="project-techs"><span class="pt">Python 3.12</span><span class="pt">pandas</span><span class="pt">Parquet</span><span class="pt">Matplotlib</span><span class="pt">Bash</span><span class="pt">pytest</span></div>
+          <div class="project-actions">
+            <button type="button" class="btn-details">Détails</button>
+            <a class="btn-repo" href="https://github.com/rassoul01-byte/senmarket" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </div>
+        <template class="project-more">
+          <h4>Pipeline</h4>
+          <p>Génération → données brutes partitionnées par date → nettoyage → exports CSV, Parquet et JSON Lines + quarantaine avec motifs → analyse → graphiques → tests. Montants en XOF entiers, partitions de 10 000 à 200 000 lignes.</p>
+          <h4>Défauts simulés puis traités</h4>
+          <p>Doublons, valeurs manquantes, dates futures, montants en texte, valeurs aberrantes, quantités négatives, noms mal encodés, paiements orphelins ; plus des défauts de fichier (encodage latin-1, colonne manquante).</p>
+          <h4>Robustesse</h4>
+          <ul>
+            <li>Relance à l'identique vérifiée par empreintes SHA-256.</li>
+            <li>Refus d'écraser une partition existante sans option explicite.</li>
+            <li>Fichier corrompu : fichier et colonne nommés, code de retour 1, rien d'écrit.</li>
+            <li>Journalisation par exécution et script shell d'analyse rapide.</li>
+          </ul>
+          <h4>Documentation</h4>
+          <p>Contrat de données, registre des décisions chiffrées, mesures, commandes shell et notebooks exécutés (nettoyage, analyse, visualisation).</p>
+        </template>
+      </article>
+
+      <!-- Nataal Retail / DataFlow360 -->
+      <article class="project-card fade-in fade-in-delay2" data-cat="data ml">
+        <div class="project-header-img ph2">
+          <span class="ph-emoji" aria-hidden="true">🔄</span>
+          <span class="project-kind">Data Platform · Équipe</span>
+          <span class="project-done">Terminé</span>
+        </div>
+        <div class="project-body">
+          <h3 class="project-name">Nataal Retail <span class="project-alias">(DataFlow360)</span></h3>
+          <p class="project-desc">Plateforme de données d'un e-commerçant, en équipe (Groupe 2) : acquisition et contrôle qualité, entrepôt en étoile, compteurs temps réel, prédiction du ré-achat, recherche produit et assistant FAQ.</p>
+          <ul class="project-kpis">
+            <li><strong>6</strong> sprints</li>
+            <li>version <strong>1.1</strong></li>
+            <li><strong>5</strong> besoins couverts</li>
+          </ul>
+          <div class="project-techs"><span class="pt">Airflow</span><span class="pt">Kafka</span><span class="pt">PostgreSQL</span><span class="pt">MongoDB</span><span class="pt">Elasticsearch</span><span class="pt">Power BI</span></div>
+          <div class="project-actions">
+            <button type="button" class="btn-details">Détails</button>
+            <a class="btn-repo" href="https://github.com/rassoul01-byte/Yakaarou_Diaykaat_BI" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </div>
+        <template class="project-more">
+          <h4>Contexte</h4>
+          <p>Projet du Groupe 2, formation Développement Data promotion 8 (Orange Digital Center). L'équipe joue le rôle de l'équipe data d'un e-commerçant dont les données sont dispersées et de qualité inégale.</p>
+          <h4>Ce que produit la plateforme</h4>
+          <ul>
+            <li>Référentiel unique : entrepôt PostgreSQL en schéma en étoile, taux de rejet mesuré.</li>
+            <li>Pilotage quasi temps réel : tableau de bord Power BI, compteurs du jour et alerte sur les ventes.</li>
+            <li>Anticipation du départ des clients : probabilité de ré-achat et segment à retenir (scikit-learn).</li>
+            <li>Recherche produit tolérante aux fautes avec filtre par catégorie (Elasticsearch).</li>
+            <li>Assistant service client qui sélectionne et cite des passages d'une FAQ vectorisée, sans générer de texte.</li>
+          </ul>
+          <h4>Architecture en trois circuits</h4>
+          <p>Par lots chaque jour (DAG Airflow : zone brute → contrôle qualité Pandera → transformation → entrepôt), en continu (événements via Kafka vers les compteurs) et documentaire (catalogue MongoDB et FAQ indexés dans Elasticsearch, vecteurs fastembed).</p>
+          <h4>Livraison</h4>
+          <p>Six sprints terminés, version 1.0 publiée le 10/10/2026 puis 1.1 de clôture. Docker Compose, API référentiel FastAPI, frontend React/TypeScript, CI GitHub Actions (ruff, pytest).</p>
+        </template>
+      </article>
+
+      <!-- Gestion Étudiants -->
+      <article class="project-card fade-in" data-cat="web">
+        <div class="project-header-img ph3">
+          <span class="ph-emoji" aria-hidden="true">🎓</span>
+          <span class="project-kind">Full-stack</span>
+          <span class="project-done">Terminé</span>
+        </div>
+        <div class="project-body">
+          <h3 class="project-name">Gestion Étudiants</h3>
+          <p class="project-desc">Application web full-stack de gestion de 118 étudiants : API REST, double source de données (PostgreSQL et JSON), dashboard statistique interactif, pagination et archivage.</p>
+          <ul class="project-kpis">
+            <li><strong>118</strong> étudiants</li>
+            <li><strong>8</strong> routes API</li>
+            <li>Dashboard <strong>Chart.js</strong></li>
+          </ul>
+          <div class="project-techs"><span class="pt">FastAPI</span><span class="pt">PostgreSQL</span><span class="pt">Pydantic</span><span class="pt">JavaScript</span><span class="pt">Chart.js</span><span class="pt">Linux</span></div>
+          <div class="project-actions">
+            <button type="button" class="btn-details">Détails</button>
+            <a class="btn-repo" href="https://github.com/rassoul01-byte/projet-final-integrateur" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </div>
+        <template class="project-more">
+          <h4>Contexte</h4>
+          <p>Projet final intégrateur du programme DEV DATA P8 : réunir backend, base de données, frontend et système dans une seule application.</p>
+          <h4>Fonctionnalités</h4>
+          <ul>
+            <li>Liste paginée, recherche par numéro, code ou nom, filtres par classe et par source.</li>
+            <li>Ajout et modification en ligne, archivage et restauration.</li>
+            <li>Deux sources : PostgreSQL (modifiable) et JSON (lecture seule), avec import JSON → base et détection des doublons.</li>
+            <li>Dashboard : KPI globaux, répartition par classe et par source, moyenne par classe, top 10 des moyennes.</li>
+          </ul>
+          <h4>Architecture</h4>
+          <p>Backend FastAPI (modèles orientés objet, schémas Pydantic, routes CRUD et statistiques), PostgreSQL en SQL manuel via psycopg2, frontend HTML/CSS/JavaScript (fetch), documentation interactive de l'API sur <code>/docs</code>.</p>
+        </template>
+      </article>
+
+      <!-- Analyse RH -->
+      <article class="project-card fade-in fade-in-delay1" data-cat="data">
+        <div class="project-header-img ph6">
+          <span class="ph-emoji" aria-hidden="true">📊</span>
+          <span class="project-kind">Analyse de données</span>
+          <span class="project-done">Terminé</span>
+        </div>
+        <div class="project-body">
+          <h3 class="project-name">Analyse des données RH</h3>
+          <p class="project-desc">Exploration, nettoyage, statistiques et visualisation d'un jeu de 300 employés pour formuler des conclusions et des recommandations à la direction.</p>
+          <ul class="project-kpis">
+            <li><strong>300</strong> employés</li>
+            <li><strong>36</strong> âges invalides détectés</li>
+            <li><strong>7</strong> parties</li>
+          </ul>
+          <div class="project-techs"><span class="pt">Python</span><span class="pt">pandas</span><span class="pt">NumPy</span><span class="pt">Matplotlib</span><span class="pt">Seaborn</span><span class="pt">Jupyter</span></div>
+          <div class="project-actions">
+            <button type="button" class="btn-details">Détails</button>
+            <a class="btn-repo" href="https://github.com/rassoul01-byte/Projet-Analyse-Donnees-RH" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </div>
+        <template class="project-more">
+          <h4>Démarche</h4>
+          <p>Découverte du jeu de données (300 employés, 10 variables), contrôle et nettoyage, statistiques descriptives, interprétation, visualisations, prise de décision, puis conclusion et recommandations.</p>
+          <h4>Principaux résultats</h4>
+          <ul>
+            <li>36 âges invalides détectés (−1 et 200 ans) et un salaire aberrant (459 665 FCFA).</li>
+            <li>Salaire médian de l'entreprise : 75 671 FCFA.</li>
+            <li>Profil moyen : environ 40 ans et 7 ans d'ancienneté.</li>
+          </ul>
+          <h4>Livrables</h4>
+          <p>Notebook Jupyter complet, jeu brut et jeu nettoyé en CSV, réponses théoriques.</p>
+        </template>
+      </article>
+
+      <!-- Rassoul Style -->
+      <article class="project-card fade-in fade-in-delay2" data-cat="web">
+        <div class="project-header-img ph9">
+          <span class="ph-emoji" aria-hidden="true">👔</span>
+          <span class="project-kind">Front-end · E-commerce</span>
+          <span class="project-done">Terminé</span>
+        </div>
+        <div class="project-body">
+          <h3 class="project-name">Rassoul Style</h3>
+          <p class="project-desc">Boutique de mode en ligne : catalogue par catégories, galeries photo, panier et commande directe sur WhatsApp avec livraison à Dakar.</p>
+          <ul class="project-kpis">
+            <li><strong>Panier</strong> dynamique</li>
+            <li>Commande <strong>WhatsApp</strong></li>
+            <li><strong>Responsive</strong></li>
+          </ul>
+          <div class="project-techs"><span class="pt">HTML5</span><span class="pt">CSS3</span><span class="pt">JavaScript</span></div>
+          <div class="project-actions">
+            <button type="button" class="btn-details">Détails</button>
+            <a class="btn-repo" href="https://github.com/rassoul01-byte/Rassoul_Style_Fashion" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </div>
+        <template class="project-more">
+          <h4>Fonctionnalités</h4>
+          <ul>
+            <li>Catalogue de produits généré en JavaScript, filtré par catégorie.</li>
+            <li>Galeries et visionneuse photo (navigation précédente / suivante).</li>
+            <li>Panier : ajout, quantités, suppression, total formaté en FCFA.</li>
+            <li>Validation de la commande par un message WhatsApp pré-rempli.</li>
+            <li>Menu mobile et mise en page adaptée aux petits écrans.</li>
+          </ul>
+          <h4>Technique</h4>
+          <p>HTML, CSS et JavaScript sans framework, dans une seule page.</p>
+        </template>
+      </article>
+
     </div>
     <div style="text-align:center;margin-top:3rem">
-      <a class="btn-ghost" href="https://github.com/rassoul01-byte" target="_blank">Voir tout sur GitHub →</a>
+      <a class="btn-ghost" href="https://github.com/rassoul01-byte?tab=repositories" target="_blank" rel="noopener noreferrer">Voir tout sur GitHub →</a>
     </div>
   </div>
 </section>
+
+<!-- Fiche projet (modale) -->
+<dialog id="project-modal" class="project-modal" aria-labelledby="modal-title">
+  <div class="modal-head">
+    <div>
+      <p class="modal-kind"></p>
+      <h3 id="modal-title" class="modal-title"></h3>
+    </div>
+    <button type="button" class="modal-close" aria-label="Fermer">✕</button>
+  </div>
+  <div class="modal-body"></div>
+  <div class="modal-foot">
+    <div class="modal-techs project-techs"></div>
+    <a class="btn-primary modal-repo" href="#" target="_blank" rel="noopener noreferrer">Voir le code sur GitHub ↗</a>
+  </div>
+</dialog>
 
 <!-- ===== CONTACT ===== -->
 <section id="contact" class="contact-section">
@@ -548,10 +974,71 @@ footer{background:#050810;border-top:1px solid rgba(255,255,255,0.05);padding:2.
 </footer>
 
 <script>
+// Apparition au défilement
 const obs = new IntersectionObserver((entries)=>{
-  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}})
 },{threshold:0.08});
 document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
+
+// Menu mobile
+const nav = document.querySelector('nav');
+const toggle = document.querySelector('.nav-toggle');
+function setMenu(open){
+  nav.classList.toggle('open', open);
+  toggle.setAttribute('aria-expanded', String(open));
+  toggle.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+}
+toggle.addEventListener('click', ()=>setMenu(!nav.classList.contains('open')));
+document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click', ()=>setMenu(false)));
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') setMenu(false) });
+window.addEventListener('resize', ()=>{ if(window.innerWidth>720) setMenu(false) });
+
+// Filtres des projets
+const filterBtns = document.querySelectorAll('.filter-btn');
+const cards = document.querySelectorAll('.project-card');
+filterBtns.forEach(btn=>btn.addEventListener('click', ()=>{
+  const f = btn.dataset.filter;
+  filterBtns.forEach(b=>{const on=b===btn;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});
+  cards.forEach(c=>{
+    const show = f==='all' || c.dataset.cat.split(' ').includes(f);
+    c.hidden = !show;
+    if(show) c.classList.add('visible');
+  });
+}));
+
+// Fiche détaillée d'un projet
+const modal = document.getElementById('project-modal');
+const mTitle = modal.querySelector('.modal-title');
+const mKind = modal.querySelector('.modal-kind');
+const mBody = modal.querySelector('.modal-body');
+const mTechs = modal.querySelector('.modal-techs');
+const mRepo = modal.querySelector('.modal-repo');
+let lastTrigger = null;
+
+function openProject(card, trigger){
+  mTitle.textContent = card.querySelector('.project-name').textContent.trim();
+  mKind.textContent = card.querySelector('.project-kind').textContent.trim();
+  mBody.replaceChildren(card.querySelector('.project-more').content.cloneNode(true));
+  mTechs.replaceChildren(...[...card.querySelectorAll('.project-techs .pt')].map(t=>t.cloneNode(true)));
+  mRepo.href = card.querySelector('.btn-repo').href;
+  lastTrigger = trigger;
+  document.body.classList.add('modal-open');
+  if(typeof modal.showModal === 'function') modal.showModal(); else modal.setAttribute('open','');
+  mBody.scrollTop = 0;
+}
+function closeProject(){
+  if(typeof modal.close === 'function') modal.close(); else { modal.removeAttribute('open'); onClosed(); }
+}
+function onClosed(){
+  document.body.classList.remove('modal-open');
+  if(lastTrigger) lastTrigger.focus();
+}
+document.querySelectorAll('.btn-details').forEach(btn=>{
+  btn.addEventListener('click', ()=>openProject(btn.closest('.project-card'), btn));
+});
+modal.querySelector('.modal-close').addEventListener('click', closeProject);
+modal.addEventListener('close', onClosed);
+modal.addEventListener('click', e=>{ if(e.target===modal) closeProject() });
 </script>
 </body>
 </html>
